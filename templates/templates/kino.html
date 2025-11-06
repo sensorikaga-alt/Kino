@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ kino.title }}</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; background-color: #f4f4f4; }
+        .container { max-width: 900px; margin: auto; padding: 20px; background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        header { background: #333; color: white; padding: 1rem; text-align: center; }
+        nav a { color: white; margin: 0 15px; text-decoration: none; }
+        .player-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; background: #000; margin-bottom: 20px; }
+        .player-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+        .description { line-height: 1.6; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Kino Parser</h1>
+        <nav>
+            <a href="/">Bosh sahifa</a>
+            <a href="/qidirish">Qidirish</a>
+        </nav>
+    </header>
+    <div class="container">
+        <h1>{{ kino.title }}</h1>
+        
+        {% if kino.player_src %}
+        <div class="player-container">
+            <iframe src="{{ kino.player_src }}" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+        </div>
+        {% else %}
+            <p>Ushbu kinoni ko'rish uchun pleyer topilmadi.</p>
+        {% endif %}
+
+        <h2>Tavsif</h2>
+        <p class="description">{{ kino.description }}</p>
+    </div>
+</body>
+</html>
